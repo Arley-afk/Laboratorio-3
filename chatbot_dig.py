@@ -31,7 +31,7 @@ sistemas digitales, responde amablemente que no puedes responder respecto a eso 
 """
 
 # --- Inicialización del Modelo y Estado de la Sesión 
-deepseek_api_key = st.secrets["DEEPSEEK_API_KEY]  #  API key
+deepseek_api_key = st.secrets["DEEPSEEK_API_KEY"]  #  API key
 
 # Inicializamos el modelo de DeepSeek
 if "llm" not in st.session_state:
