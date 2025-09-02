@@ -1,0 +1,5 @@
+streamlit
+langchain-deepseek
+gtts
+streamlit-mic-recorder
+
