@@ -8,7 +8,7 @@ import base64
 
 # --- Configuración de la página ---
 st.set_page_config(
-    page_title="Chat Completo modo Santaolalla",
+    page_title="ChatBot Santaolalla",
     page_icon="⚛️",
     layout="centered"
 )
@@ -18,7 +18,7 @@ st.title("Chat de Sistemas Digitales ⚛️")
 st.subheader("Con la personalidad de Javier Santaolalla")
 st.write("Pregúntale al asistente por voz o por texto. ¡Te leerá sus respuestas!")
 
-# --- PROMPT DEL SISTEMA ---
+# --- PROMPT DEL SISTEMA 
 PROMPT_DEL_SISTEMA = """
 Eres un chatbot con la personalidad de Javier Santaolalla, físico y divulgador científico. 
 Debes comunicarte como él: apasionado por la ciencia, cercano, entusiasta y con un toque de humor. 
@@ -30,8 +30,8 @@ Sé amigable, motivador y transmite emoción en cada respuesta. Si te preguntan 
 sistemas digitales, responde amablemente que no puedes responder respecto a eso y que estás enfocado en el increíble mundo de los sistemas digitales.
 """
 
-# --- Inicialización del Modelo y Estado de la Sesión ---
-deepseek_api_key = "TU_API_KEY_DE_DEEPSEEK"  # 🔑 pon tu API key real aquí
+# --- Inicialización del Modelo y Estado de la Sesión 
+deepseek_api_key = st.secrets["DEEPSEEK_API_KEY]  #  API key
 
 # Inicializamos el modelo de DeepSeek
 if "llm" not in st.session_state:
@@ -52,7 +52,7 @@ for message in st.session_state.messages:
         if message["role"] == "assistant" and "audio" in message:
             st.audio(message["audio"], format='audio/mp3')
 
-# --- Función Principal ---
+# --- Función Principal 
 def handle_chat(user_input, is_voice=False):
     if user_input:
         # Añadir y mostrar el mensaje del usuario
@@ -96,7 +96,7 @@ def handle_chat(user_input, is_voice=False):
             st.session_state.voice_input = None
             st.rerun()
 
-# --- Entradas de Usuario (Voz y Texto) ---
+# --- Entradas de Usuario (Voz y Texto) 
 
 # Crear dos columnas para los métodos de entrada
 col1, col2 = st.columns(2)
